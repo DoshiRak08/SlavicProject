@@ -1,0 +1,70 @@
+cabal-version: 3.0
+name: slavic-bullet-hell
+version: 0.1.0.0
+build-type: Simple
+
+flag audio
+    description: Enable game audio
+    default: True
+    manual: True
+
+executable slavic-bullet-hell
+    main-is: Main.hs
+    other-modules:
+        Game.World
+        Game.Initialization
+        Game.Combat.Collisions
+        Game.Combat.Lasers
+        Game.Combat.Projectiles
+        Game.Combat.AttackPatterns
+        Game.Combat.Resolution
+        Game.Combat.Types
+        Game.EnemySystem.Update
+        Game.EnemySystem.LevelOneSchedule
+        Game.EnemySystem.Common
+        Game.EnemySystem.Types
+        Game.Enemies.Leshachok
+        Game.Enemies.Kikimora
+        Game.Enemies.Firebird
+        Game.Enemies.Domovoy
+        Game.Enemies.Upyr
+        Game.EnemySystem.Lifecycle
+        Game.Hazards.Types
+        Game.Hazards.Grid
+        Game.Hazards.Update
+        Game.Hazards.Attacks
+        Game.Hazards.LevelOne
+        Game.Items.Types
+        Game.Items.Drops
+        Game.Items.Pickup
+        Game.Player.Types
+        Game.Player.Movement
+        Game.Player.Health
+        Game.Player.Weapon
+        Game.Projectiles.Types
+        Game.Lasers.Types
+        Game.Input
+        Game.Update
+        Game.Render
+        Game.Background
+        Game.BackgroundEffects
+        Game.Arena
+        Game.Arena.Types
+        Game.Attacks
+        Game.Attacks.Types
+    hs-source-dirs: app, src
+    default-language: GHC2021
+    ghc-options: -Wall -O2
+    build-depends:
+        base >=4.19 && <5,
+        gloss,
+        gloss-juicy,
+        JuicyPixels,
+        random,
+        time
+    if flag(audio)
+        cpp-options: -DAUDIO
+        other-modules: Game.Audio
+        build-depends:
+            sdl2,
+            sdl2-mixer
